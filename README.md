@@ -13,14 +13,16 @@ Containerized Solution: Seamless local development with Docker & docker-compose.
 
 Kubernetes Ready: YAMLs for scalable, cloud-native deployment.
 
-🖼️ Project Architecture
-text
+## 🖼️ Project Architecture
+```
 flowchart TD
     A[⚡ Score Producer (Kafka)] -->|Publishes Events| B[(Kafka Broker)]
     B -->|Consumes Events| C[⚙️ Backend Consumer]
     C -->|Updates| D[🗃️ Redis Cache]
     C -->|Broadcasts| E[🔗 WebSocket Server]
     E -->|Delivers Live Data| F[💻 Web Frontend]
+```
+
 Producer: Simulates live sports data and feeds it to Kafka.
 
 Consumer: Processes streams, updates Redis cache, and notifies the frontend.
@@ -29,8 +31,8 @@ WebSocket Server: Pushes real-time updates to the browser.
 
 Frontend: Receives instant live scores and stats.
 
-📁 Directory Structure
-text
+## 📁 Directory Structure
+```
 /sports-event
 ├── src/
 │   ├── kafka/
@@ -48,7 +50,10 @@ text
 ├── docker-compose.yml            # Multi-container orchestration
 ├── requirements.txt              # Python dependencies
 └── README.md
-🛠️ Tech Stack
+
+```
+
+## 🛠️ Tech Stack
 Python – Backend & event simulation
 
 Apache Kafka – High-performance event messaging
@@ -76,7 +81,7 @@ This launches Kafka, Redis, backend, and frontend as containers.
 3. Access the Live App
 Open http://localhost:8000 (or your configured port)
 
-🏗️ Manual Setup (No Docker)
+## 🏗️ Manual Setup (No Docker)
 Install Python dependencies:
 
 bash
@@ -87,7 +92,7 @@ Run Kafka producer and consumer scripts in src/kafka/.
 
 Start the backend (src/app.py) and serve the frontend (src/web/index.html).
 
-📊 Usage Example
+## 📊 Usage Example
 Simulate Events:
 Run Producer.py to start pushing random scores/events.
 
@@ -97,14 +102,14 @@ Consumer.py reads from Kafka, updates Redis, and pushes to the UI.
 See the Live Feed:
 Open the web UI to watch real-time updates for various sports.
 
-🧩 Extend & Customize
+## 🧩 Extend & Customize
 Add new sports/events by writing additional producers/consumers.
 
 Plug into real sports APIs by replacing or extending the simulation logic.
 
 Scale in production via Kubernetes with manifests in /k8s/.
 
-🤝 Contributing
+## 🤝 Contributing
 Fork & clone this repository
 
 Create a feature branch (git checkout -b feature/my-feature)
